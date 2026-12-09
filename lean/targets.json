@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-064938-3BAE-KauffmanMukherjeeVojtechovsky524RCliqueDivisibility",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a finite connected rack $Q$ and an inclusion-maximal $R$-clique $C\\subseteq Q$ such that $|C|\\nmid |Q|$?",
+          "title": "Kauffman–Mukherjee–Vojtěchovský Problem 5.24 on maximal R-clique divisibility in finite connected racks",
+          "value": "Proposition 5.15 identifies maximal R-cliques as subracks. A divisibility law would constrain their possible orders inside a single orbit of the right multiplication group."
+        },
+        "zh": {
+          "statement": "是否存在有限连通 rack $Q$ 及其中一个按包含关系极大的 $R$-团 $C\\subseteq Q$，使得 $|C|\\nmid |Q|$？",
+          "title": "Kauffman–Mukherjee–Vojtěchovský 问题 5.24：有限连通 rack 的极大 R-团基数整除性",
+          "value": "命题 5.15 表明极大 R-团是子 rack。若整除律成立，它就能限制这些子 rack 在右乘群的单一轨道中可能具有的基数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Louis H. Kauffman",
+          "Sujoy Mukherjee",
+          "Petr Vojtěchovský"
+        ],
+        "locator": "arXiv:2504.09368v1, §5.5, printed page 21, Problem 5.24. Rack, connectedness and R-clique definitions appear on printed pages 13 and 17–18. Inclusion-maximality is used in Proposition 5.15 on page 19.",
+        "path": "README.md",
+        "prior_credit": "Kauffman, Mukherjee and Vojtěchovský posed Problem 5.24 in arXiv:2504.09368v1. TrureTuring gives a Lean proof of the affirmative answer via D5.S0.Certificates.KauffmanMukherjeeVojtechovskyRCliqueRefutations.result24 at commit 837f9c718ae0607cf45876459311ba4677717d22. It refutes universal divisibility using the conjugation rack of the 70 three-cycles in S₇ and an inclusion-maximal R-clique of size 4.",
+        "revision": "c7b3edca85016cd29883838011a5edafcd2c6a20",
+        "sha256": "79846d029924618b46241e1fac7fca4b7a59ebae061003d9c36423dce5d12123"
+      },
+      "state": "preparing",
+      "target_digest": "9a9ee0e289bd65563092535799cfcd183013b4539281a3d253f15671059751a9"
+    }
+  }
 }
