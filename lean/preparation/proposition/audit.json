@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The source adds no numerical cutoff. The empty and singleton carriers cannot witness the failure because zero divides zero and one divides one.",
+      "clause": "existence",
+      "conclusion": "The final conjunct is exactly the negation of C.card dividing Fintype.card Q. The entire proposition has existential polarity, as on page 21.",
+      "definitions": "A Fintype enumerates Q and Finset Q represents its finite subsets without duplicates. C.card and the explicitly selected Fintype.card are the two natural cardinalities appearing in print.",
+      "dependencies": "The carrier and subset cardinalities use Mathlib.Data.Fintype.Card. Finiteness allows every paper witness to be transported to Fin n and every subset represented by Finset.",
+      "hypotheses": "The rack laws, connectedness and inclusion-maximality are conjoined on the same operation and on the chosen C.",
+      "nonvacuity": "The S₇ three-cycle conjugation rack is finite and connected. The exhibited maximal clique has four elements and the carrier has seventy, giving remainder two.",
+      "quantifiers": "Problem 5.24 asks for one finite rack and one maximal clique in it. The four Lean binders choose the carrier, its finiteness data, its operation and its subset together.",
+      "scope_and_credit": "Problem 5.24 is posed by Kauffman, Mukherjee and Vojtěchovský in arXiv v1. The affirmative answer comes from the later fixed TrureTuring result24.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton binary operation satisfies the rack laws, and these laws impose no idempotency restriction on larger carriers.",
+      "clause": "rack",
+      "conclusion": "Expanding mul gives the right distributive law (x ∗ y) ∗ z = (x ∗ z) ∗ (y ∗ z) as printed on page 13.",
+      "definitions": "On page 13 a right translation sends x to x ∗ y for fixed y. The Lean function fun x => mul x y has this evaluation order.",
+      "dependencies": "The source definitions come from page 13. The Lean encoding uses Function.Bijective and equality applied to the same binary operation.",
+      "hypotheses": "The binary operation has type Q → Q → Q. Bijectivity yields the right quasigroup structure and its inverse right translations.",
+      "nonvacuity": "The published two-element shift rack in Example 5.4 satisfies both laws. Each fixed right argument gives the same bijective shift.",
+      "quantifiers": "For every y in Q, Lean checks bijectivity of the corresponding right translation. The distributive identity ranges over every x, y and z in Q.",
+      "scope_and_credit": "Page 13 separately defines quandles by adding idempotence. The three authors ask Problem 5.24 for racks, so the Lean rack predicate retains both rack laws.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word represents the identity and connects each point to itself. A permutation of order one has its inverse represented by that empty word.",
+      "clause": "connectedness",
+      "conclusion": "Replacing inverse letters by those powers converts any group element to a positive word with the same action. Every positive word belongs to the group, so the orbits agree.",
+      "definitions": "A foldl by mul composes the right translations in word order. Their generated permutation group is Mltr(Q) on printed pages 13 and 17.",
+      "dependencies": "The equivalence uses finiteness and the bijectivity half of the rack laws. The source transitivity definition is in §5.2 on printed page 17.",
+      "hypotheses": "Every R_y is a permutation of a finite set, hence R_y has finite positive order m. Its inverse is the nonnegative power R_y^(m−1).",
+      "nonvacuity": "For the fixed proof each carrier index has explicit right-translation words to and from an index zero. Concatenating them gives a word for any ordered pair.",
+      "quantifiers": "For every ordered pair x and y of carrier elements Lean requires some finite list of right multipliers taking x to y.",
+      "scope_and_credit": "The connectedness condition of the three authors applies to the entire rack Q. The folds formally realize that condition for the finite carriers of Problem 5.24.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When a equals b the pointwise equality is reflexive. Thus the quantified definition admits singletons as in the paper.",
+      "clause": "commutation",
+      "conclusion": "The Lean equality says R_b(R_a(x)) = R_a(R_b(x)) at each x, which is exactly the R-clique condition on printed pages 17–18.",
+      "definitions": "The paper uses the group commutator of R_a and R_b. Its being the identity is equivalent to equality of the two compositions. Lean expands those compositions pointwise.",
+      "dependencies": "This correspondence uses §5.3 and function extensionality. The pointwise test requires no separate rack multiplication on the subset.",
+      "hypotheses": "The functions being compared are both bijections by the rack laws. The subset C of Q is represented by a finite set.",
+      "nonvacuity": "In the witness, two opposite orientations on either chosen three-point support commute, and permutations on the two disjoint supports commute. Their conjugation actions therefore commute.",
+      "quantifiers": "Every a and b in C is tested against every x in the ambient carrier, so the condition concerns the entire right translation permutations.",
+      "scope_and_credit": "The authors use R-commutation of translations in Problem 5.24. Commutation of the two permutations representing elements is a way to verify this condition in the later witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty clique in a nonempty carrier admits a singleton extension, so the target cannot use it as a maximal clique there.",
+      "clause": "maximality",
+      "conclusion": "The implication establishes inclusion-maximality by ruling out every strict clique extension of C.",
+      "definitions": "C itself satisfies the clique predicate. Inclusion-maximal means D = C for every clique extension D, as in the argument of Proposition 5.15.",
+      "dependencies": "The proof of Proposition 5.15 on printed page 19 takes a clique containing C and obtains equality by maximality. Lean uses Finset inclusion and equality to state that rule.",
+      "hypotheses": "The comparison D is an R-clique of the same Q and contains C. Finiteness of Q ensures the Finset quantifier covers all such subsets.",
+      "nonvacuity": "The pinned result24 checks that each outside three-cycle fails to R-commute with a member of the four-element clique. Any strict extension would contain such an outside element.",
+      "quantifiers": "Lean checks every Finset D of the finite carrier whose translations commute pairwise and whose members include every member of C.",
+      "scope_and_credit": "The original authors' inclusion notion is sufficient for Problem 5.24. The statement does not add a size comparison against cliques that do not contain C.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8e7500006ae2c4e0d97ac59dc9af81e5b89f7f0a6865c0faad4e15ca4d262ac1",
+  "repository": "lean4human/L4H-20261209-064938-3BAE-KauffmanMukherjeeVojtechovsky524RCliqueDivisibility",
+  "reviewer_operation": "site-review-XR9sX5eAXR17NJmnCVrC-C5f1iKM_cVqozFBfTbNGto",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed arXiv v1 PDF names Louis H. Kauffman, Sujoy Mukherjee and Petr Vojtěchovský on its first page and asks the single existence question 5.24 on printed page 21. The existential binders preserve the common carrier, operation and clique. The rack conditions on page 13, transitivity on page 17 and R-commutation on pages 17–18 transfer to Lean pointwise. In a finite permutation group the inverse of each right translation is a nonnegative power, so the fold of a list of translations has exactly the orbit semantics of §5.2. Proposition 5.15 on page 19 uses maximality under inclusion. Finset ranges over all subsets of a finite carrier, and relabelling by Fin n preserves both cardinalities and all rack and clique conditions. The final negated divisibility is the failure asked for in print. Example 5.16 concerns a disconnected quandle. The neighbouring Problems 5.22, 5.23 and both thresholds in 5.25 have different conclusions. The later TrureTuring result24 refutes the universal divisibility statement and proves this existential target.",
+  "source_digest": "79846d029924618b46241e1fac7fca4b7a59ebae061003d9c36423dce5d12123",
+  "target_id": "proposition"
+}
