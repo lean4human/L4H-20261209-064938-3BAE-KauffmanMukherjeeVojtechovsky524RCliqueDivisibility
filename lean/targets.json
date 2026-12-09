@@ -24,6 +24,30 @@
           "value": "命题 5.15 表明极大 R-团是子 rack。若整除律成立，它就能限制这些子 rack 在右乘群的单一轨道中可能具有的基数。"
         }
       },
+      "review": {
+        "boundary_cases": "On an empty carrier the only subset has size zero and zero divides zero. On a singleton carrier the only maximal clique has size one and one divides one. Empty words give identity translations.",
+        "correspondence": {
+          "conclusion": "There is a single pair of rack and clique witnesses satisfying all conditions and C.card does not divide the cardinality of the supplied finite carrier.",
+          "correspondence": "Label a finite paper rack by Fin n and transport the binary operation and subset to that type. Every right translation has finite order, so replacing inverse generators by nonnegative powers gives the positive words in Lean. Every such word is a group element. Every subset is represented by a Finset, pointwise equality gives equality of the two translation compositions, and every clique extension is tested. The two natural cardinalities transfer in both directions.",
+          "definitions": "Printed page 13 defines a rack using bijective right translations and right self-distributivity. Pages 17–18 give transitivity of the right multiplication group and pairwise commutation of right translations. Proposition 5.15 on page 19 uses inclusion-maximality.",
+          "hypotheses": "The witnesses comprise a finite underlying carrier, a binary operation satisfying the two rack laws, transitive right multiplication, and an inclusion-maximal R-clique in that same carrier.",
+          "reviewer": "site-review-XR9sX5eAXR17NJmnCVrC-C5f1iKM_cVqozFBfTbNGto",
+          "scope": "The registration covers all of Problem 5.24 in arXiv v1. Problem 5.22 compares sizes of two maximal cliques, 5.23 asks for a partition, and 5.25 asks for separate size thresholds on carriers of size greater than one. TrureTuring result24 is a later solution to 5.24.",
+          "source_statement": "Problem 5.24 in §5.5, printed page 21 of arXiv:2504.09368v1, asks for a finite connected rack Q and a maximal R-clique C of Q whose cardinality does not divide that of Q."
+        },
+        "dependencies": "The frozen target imports Mathlib.Data.Fintype.Card for finite types, finite subsets and their cardinalities. The paper's definitions are on pp. 13 and 17–19. The later result24 is used in the separate proof file.",
+        "domains": "Q is a finite type carrying a binary right rack operation, and C and each comparison subset D are finite subsets of Q. Any finite carrier has a bijective labelling by a small finite type.",
+        "evidence": {
+          "audit_sha256": "f3e4dac3a5e4b06e56e580be244bd28b9dd93681edacf133a956c932233ffc37",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8e7500006ae2c4e0d97ac59dc9af81e5b89f7f0a6865c0faad4e15ca4d262ac1"
+        },
+        "nonvacuity": "The one-element rack gives a finite connected rack and a maximal clique. The conjugation rack of the 70 three-cycles in S₇ gives a maximal clique of size 4 and satisfies the strict failure of divisibility.",
+        "preparer": "site-publication-c7b3edca85016cd29883838011a5edafcd2c6a20",
+        "reviewer": "site-review-XR9sX5eAXR17NJmnCVrC-C5f1iKM_cVqozFBfTbNGto",
+        "source_sha256": "79846d029924618b46241e1fac7fca4b7a59ebae061003d9c36423dce5d12123",
+        "target_digest": "9a9ee0e289bd65563092535799cfcd183013b4539281a3d253f15671059751a9"
+      },
       "source": {
         "authors": [
           "Louis H. Kauffman",
@@ -36,7 +60,7 @@
         "revision": "c7b3edca85016cd29883838011a5edafcd2c6a20",
         "sha256": "79846d029924618b46241e1fac7fca4b7a59ebae061003d9c36423dce5d12123"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9a9ee0e289bd65563092535799cfcd183013b4539281a3d253f15671059751a9"
     }
   }
